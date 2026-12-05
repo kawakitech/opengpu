@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+gpu-mesh/node_modules/
+
+# Next.js build & caches
+gpu-mesh/.next/
+gpu-mesh/out/
+gpu-mesh/build/
+gpu-mesh/coverage/
+gpu-mesh/*.tsbuildinfo
+gpu-mesh/next-env.d.ts
+
+# Runtime data & generated tokens (never commit)
+gpu-mesh/data/
+data/
+outputs/
+checkpoints/
+gpu_mesh_worker/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Env & OS
+.env*
+.DS_Store
+*.pem
+*.log

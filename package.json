@@ -1,0 +1,12 @@
+{
+  "name": "free-gpu-mesh",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix gpu-mesh run dev",
+    "build": "npm --prefix gpu-mesh run build",
+    "start": "npm --prefix gpu-mesh run start",
+    "lint": "npm --prefix gpu-mesh run lint",
+    "typecheck": "npm --prefix gpu-mesh run typecheck"
+  }
+}
