@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 400" width="1160" height="400" fill="none">
+  <rect width="1160" height="400" rx="16" fill="#0B0E14" stroke="#252C3A"/>
+
+  <!-- Left box: Local Control Plane -->
+  <g transform="translate(48, 60)">
+    <rect width="310" height="280" rx="14" fill="#121722" stroke="#334155" stroke-width="1.5"/>
+    <text x="24" y="38" fill="#86EFAC" font-family="ui-monospace, monospace" font-size="12" font-weight="700">YOUR MACHINE (LOCALHOST:3000)</text>
+    <text x="24" y="68" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="700">OpenGPU Dashboard</text>
+    <rect x="24" y="92" width="262" height="38" rx="8" fill="#192130" stroke="#2D3A4F"/>
+    <text x="38" y="116" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="14">Fleet &amp; Weekly Quota Tracker</text>
+    <rect x="24" y="140" width="262" height="38" rx="8" fill="#192130" stroke="#2D3A4F"/>
+    <text x="38" y="164" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="14">QLoRA Studio &amp; Loss Charts</text>
+    <rect x="24" y="188" width="262" height="38" rx="8" fill="#192130" stroke="#2D3A4F"/>
+    <text x="38" y="212" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="14">OpenAI /v1/chat/completions</text>
+    <text x="24" y="254" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">Atomic JSON Store · Pairing Auth</text>
+  </g>
+
+  <!-- Center box: Outbound HTTPS Bridge -->
+  <g transform="translate(425, 110)">
+    <rect width="290" height="180" rx="14" fill="#111923" stroke="#22C55E" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="22" y="36" fill="#86EFAC" font-family="ui-monospace, monospace" font-size="12" font-weight="700">OUTBOUND HTTPS BRIDGE</text>
+    <text x="22" y="66" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="19" font-weight="700">1-Click Tunnel + Polling</text>
+    <text x="22" y="98" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• Heartbeats &amp; nvidia-smi telemetry</text>
+    <text x="22" y="122" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• Job dispatch &amp; loss log streaming</text>
+    <text x="22" y="146" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• Reverse-polled LLM chat prompts</text>
+  </g>
+
+  <!-- Connectors -->
+  <path d="M358 200H425" stroke="#22C55E" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M715 200H786" stroke="#22C55E" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M752 200V92H786M752 200V308H786" stroke="#334155" stroke-width="2"/>
+
+  <!-- Right boxes: Free GPU Workers -->
+  <g transform="translate(786, 48)">
+    <rect width="326" height="86" rx="12" fill="#121722" stroke="#334155" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="17" font-weight="700">Google Colab Worker</text>
+    <text x="20" y="58" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">Tesla T4 15GB · 1-Cell Bootstrap</text>
+  </g>
+
+  <g transform="translate(786, 157)">
+    <rect width="326" height="86" rx="12" fill="#121722" stroke="#334155" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="17" font-weight="700">Kaggle Notebook Worker</text>
+    <text x="20" y="58" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">P100 16GB / 2×T4 32GB · 30h/wk</text>
+  </g>
+
+  <g transform="translate(786, 266)">
+    <rect width="326" height="86" rx="12" fill="#121722" stroke="#334155" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="17" font-weight="700">Lightning AI / Local CUDA</text>
+    <text x="20" y="58" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="12">T4 / L4 / RTX · worker_agent.py</text>
+  </g>
+</svg>

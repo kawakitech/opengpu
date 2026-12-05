@@ -7,6 +7,7 @@ import { useTheme } from "next-themes"
 import {
   ActivityIcon,
   CpuIcon,
+  ExternalLinkIcon,
   FlameIcon,
   MoonIcon,
   PlayIcon,
@@ -86,7 +87,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                     <CpuIcon />
                   </div>
                   <div className="flex flex-col gap-0.5 leading-none">
-                    <span className="font-semibold tracking-tight">GPU Mesh</span>
+                    <span className="font-semibold tracking-tight">OpenGPU</span>
                     <span className="text-xs text-muted-foreground">
                       Free GPU LLM Control
                     </span>
@@ -132,6 +133,18 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
         <SidebarFooter>
           <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild tooltip="GitHub Repository">
+                <a
+                  href="https://github.com/kawakitech/opengpu"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <ExternalLinkIcon />
+                  <span>kawakitech/opengpu</span>
+                </a>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}

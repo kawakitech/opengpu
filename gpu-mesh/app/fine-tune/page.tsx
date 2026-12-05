@@ -62,7 +62,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import type { JobStatus, ProviderId } from "@/lib/types"
+import { estimateFineTuneVram, FINE_TUNE_RECIPES } from "@/lib/vram"
 
 const lossChartConfig = {
   loss: {
@@ -105,8 +107,33 @@ export default function FineTunePage() {
   const [pushToHubRepo, setPushToHubRepo] = React.useState("")
   const [submitting, setSubmitting] = React.useState(false)
   const [selectedJobId, setSelectedJobId] = React.useState<string | null>(null)
+  const [recipeId, setRecipeId] = React.useState<string>("llama3-alpaca")
 
   const selectedJob = jobs.find((j) => j.id === selectedJobId) ?? jobs[0] ?? null
+  const vramEstimate = React.useMemo(
+    () =>
+      estimateFineTuneVram({
+        modelId: baseModel,
+        use4bit,
+        maxSeqLength: Number(maxSeqLength) || 512,
+        loraRank: Number(loraRank) || 16,
+      }),
+    [baseModel, use4bit, maxSeqLength, loraRank]
+  )
+
+  function applyRecipe(nextId: string) {
+    const recipe = FINE_TUNE_RECIPES.find((r) => r.id === nextId)
+    if (!recipe) return
+    setRecipeId(recipe.id)
+    setBaseModel(recipe.baseModel)
+    setDataset(recipe.dataset)
+    setLoraRank(String(recipe.loraRank))
+    setLoraAlpha(String(recipe.loraAlpha))
+    setEpochs(String(recipe.epochs))
+    setMaxSamples(String(recipe.maxSamples))
+    setMaxSeqLength(String(recipe.maxSeqLength))
+    setUse4bit(recipe.use4bit)
+  }
 
   async function handleQueueJob(e: React.FormEvent) {
     e.preventDefault()
@@ -186,6 +213,51 @@ export default function FineTunePage() {
         <form onSubmit={handleQueueJob}>
           <CardContent>
             <FieldGroup>
+              <Field>
+                <FieldLabel>1-Click QLoRA Recipes</FieldLabel>
+                <ToggleGroup
+                  type="single"
+                  variant="outline"
+                  size="sm"
+                  value={recipeId}
+                  onValueChange={(val) => {
+                    if (val) applyRecipe(val)
+                  }}
+                  className="flex flex-wrap justify-start"
+                >
+                  {FINE_TUNE_RECIPES.map((r) => (
+                    <ToggleGroupItem key={r.id} value={r.id}>
+                      {r.name}
+                    </ToggleGroupItem>
+                  ))}
+                </ToggleGroup>
+              </Field>
+
+              <div className="flex flex-col gap-2 rounded-lg border bg-muted/40 p-3">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium">
+                    Estimated VRAM ({vramEstimate.paramsB}B · {use4bit ? "4-bit" : "FP16"})
+                  </span>
+                  <span className="font-mono font-semibold">~{vramEstimate.totalGb} GB</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {vramEstimate.tiers.map((tier) => (
+                    <Badge
+                      key={tier.label}
+                      variant={
+                        tier.status === "fits"
+                          ? "default"
+                          : tier.status === "tight"
+                            ? "secondary"
+                            : "destructive"
+                      }
+                    >
+                      {tier.label}: {tier.status === "fits" ? "Fits" : tier.status === "tight" ? "Tight" : "OOM"}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+
               <Field>
                 <FieldLabel htmlFor="job-title">Job Label (Optional)</FieldLabel>
                 <Input
@@ -510,7 +582,8 @@ export default function FineTunePage() {
                       dataKey="loss"
                       stroke="var(--color-loss)"
                       strokeWidth={2}
-                      dot={false}
+                      dot={{ r: 3 }}
+                      isAnimationActive={false}
                     />
                   </LineChart>
                 </ChartContainer>
